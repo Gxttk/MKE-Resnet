@@ -1,0 +1,12 @@
+# config.yaml (已简化为仅评估)
+batch_size: 64                 # 评估时使用的 Batch Size
+device: "cuda"                 # "cuda" 或 "cpu"
+fixed_sequence_length: 41      # 必须与训练时一致
+num_workers: 0                 # DataLoader 使用的进程数
+evaluation_jobs:
+  - name: "Mouse_Test_Evaluation"
+    original_data_paths:
+      independent_positive_data: "data/Tissue Specific/Mouse_test/ind_Positive.txt"
+      independent_negative_data: "data/Tissue Specific/Mouse_test/ind_Negative.txt"
+    processed_data_path: "data/ptdata/Mouse_test_ind.pt"
+    best_model_path: "model_pth/Mouse_test_model.pth"
